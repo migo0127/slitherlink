@@ -1,0 +1,24 @@
+/* 全域樣式與配色變數（之後做深色模式時，只要替換這些變數） */
+:root {
+  --bg: #fafaf7;
+  --fg: #222;
+  --line: #2a5bd7;
+  --cross: #c0392b;
+  --success: #1e9e5a;
+  --error: #c0392b;
+  --hover: rgba(42, 91, 215, 0.12);
+  font-family: system-ui, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  padding: 4px 10px;
+}

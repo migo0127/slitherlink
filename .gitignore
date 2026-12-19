@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+.DS_Store
+coverage
+# Claude Code 本機開發設定（開發伺服器啟動設定等），不納入版本控制
+.claude/

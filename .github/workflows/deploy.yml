@@ -1,0 +1,45 @@
+# 推送到 main 時：先跑測試 → 打包 → 部署到 GitHub Pages
+# 使用前請到 repo 的 Settings → Pages，把 Source 設成「GitHub Actions」
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # 與本機開發使用同一個 Node 版本（.nvmrc）
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # 測試沒過就不會部署
+      - run: npm test -- --run
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
